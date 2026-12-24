@@ -1,0 +1,82 @@
+
+@import "tailwindcss";
+
+:root {
+  --background: #f5eee5;
+  --foreground: #332319;
+  --surface: #fffaf4;
+  --surface-secondary: #eaddcf;
+  --primary: #68452f;
+  --primary-foreground: #ffffff;
+  --accent: #b58a65;
+  --muted: #786b60;
+  --border: #e4d6c8;
+}
+
+.dark {
+  --background: #171310;
+  --foreground: #f5eee5;
+  --surface: #211b17;
+  --surface-secondary: #30251e;
+  --primary: #c49a75;
+  --primary-foreground: #171310;
+  --accent: #d2ad8b;
+  --muted: #b3a394;
+  --border: #403329;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.container-width {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: 100px;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding-block: 65px;
+  }
+}
